@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Створення новини</title>
+</head>
+<body>
+<h1>Створити новину (Адміністратор)</h1>
+
+<form th:action="@{/news/create}" method="post">
+    <p>
+        <label>Заголовок:<br>
+            <input type="text" name="title" required style="width: 350px;">
+        </label>
+    </p>
+    <p>
+        <label>Категорія:<br>
+            <select name="categoryId" required>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat.id}"
+                        th:text="${cat.name}">
+                </option>
+            </select>
+        </label>
+    </p>
+    <p>
+        <label>Дата публікації:<br>
+            <input type="date" name="publishDate" th:value="${today}">
+        </label>
+    </p>
+    <p>
+        <label>Текст новини:<br>
+            <textarea name="content" rows="5" cols="48" required></textarea>
+        </label>
+    </p>
+    <button type="submit">Опублікувати</button>
+    <a th:href="@{/news}">Скасувати</a>
+</form>
+</body>
+</html>

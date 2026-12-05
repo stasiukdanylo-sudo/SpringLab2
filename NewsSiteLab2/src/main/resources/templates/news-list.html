@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Сайт новин</title>
+</head>
+<body>
+<h1>Сайт новин</h1>
+
+<p>
+    <a th:href="@{/news/create}">+ Додати новину (Адміністратор)</a>
+    | <small th:text="${prototypeInfo}"></small>
+</p>
+
+<form th:action="@{/news}" method="get">
+    <label>Категорія:
+        <select name="category">
+            <option value="">Усі категорії</option>
+            <option th:each="cat : ${categories}"
+                    th:value="${cat.name}"
+                    th:text="${cat.name}"
+                    th:selected="${cat.name == selectedCategory}">
+            </option>
+        </select>
+    </label>
+
+    <label>Ключове слово:
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Пошук...">
+    </label>
+
+    <button type="submit">Знайти</button>
+    <a th:href="@{/news}">Скинути</a>
+</form>
+
+<hr>
+
+<div th:if="${#lists.isEmpty(newsList)}">
+    <p>Новин за заданими критеріями не знайдено.</p>
+</div>
+
+<div th:each="item : ${newsList}" style="margin-bottom: 16px; border-bottom: 1px solid #ccc; padding-bottom: 8px;">
+    <h3 th:text="${item.title}">Заголовок</h3>
+    <p>
+        <strong>Категорія:</strong> <span th:text="${item.category.name}">Категорія</span> |
+        <strong>Дата:</strong> <span th:text="${newsService.formatDate(item.publishDate)}">01.01.2026</span>
+    </p>
+    <p th:text="${item.content}">Текст новини</p>
+</div>
+</body>
+</html>
